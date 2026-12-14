@@ -57,7 +57,7 @@
   white-space: nowrap;
 }
 
-/* --- Selected Research showcase: always readable summaries & crisp badges --- */
+/* --- Selected Projects showcase: always readable summaries & crisp badges --- */
 .research-tile {
   transition: background-color 0.3s ease;
 }
@@ -96,23 +96,17 @@
   line-height: 1.4;
 }
 
-.research-tile__badges .research-tile__status.is-accepted {
+.research-tile__badges .research-tile__status.is-secondary {
   border-color: color-mix(in srgb, #b8d39a 55%, transparent);
   background: color-mix(in srgb, #b8d39a 14%, transparent);
   color: #dce9c6;
-}
-
-.research-tile__role {
-  font: 11px/1.4 var(--mono);
-  color: var(--muted);
-  letter-spacing: 0.02em;
 }
 
 .research-tile__summary {
   display: block;
   grid-template-rows: none;
   opacity: 0.9;
-  margin-top: 2px;
+  margin: 2px 0 18px;
   transition: opacity 0.25s ease;
 }
 
@@ -148,25 +142,6 @@
   color: var(--accent);
 }
 
-.research-tile__action > .tile-action-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 11px var(--mono);
-  color: var(--muted);
-}
-
-.tile-action-arrow {
-  color: var(--accent);
-  font-size: 16px;
-  transition: transform 0.25s ease;
-}
-
-.research-tile:hover .tile-action-arrow,
-.research-tile:focus-visible .tile-action-arrow {
-  transform: translateX(5px);
-}
-
 /* Balanced headings, especially for CJK titles */
 .page-intro h1 {
   text-wrap: balance;
@@ -177,229 +152,37 @@ html[lang="zh-CN"] .page-intro h1 {
   line-height: 1.22;
 }
 
-/* --- Section 02: Recent Updates + Active Focus spread --- */
-.updates-spread {
+/* Selected papers */
+.selected-papers {
+  margin-bottom: 56px;
+}
+
+.paper-link {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 54px;
-  padding: 6px 0 64px;
-  align-items: start;
-}
-
-.updates-column,
-.focus-column {
-  min-width: 0;
-}
-
-.updates-spread .section-heading {
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.updates-spread .section-heading h2 {
-  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
-}
-
-.news-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.news-item {
-  border-bottom: 1px solid var(--soft-line);
-}
-
-.news-item:last-child {
-  border-bottom: 0;
-}
-
-.news-link {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px 18px;
-  padding: 18px 8px;
-  margin: 0 -8px;
-  transition: background-color 0.2s ease;
-}
-
-.news-link:hover,
-.news-link:focus-visible {
-  background: color-mix(in srgb, var(--paper-deep) 65%, transparent);
-}
-
-.news-meta {
-  grid-column: 1;
-  display: flex;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 28px;
   align-items: center;
-  gap: 10px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.paper-link .publication-meta,
+.project-group .publication-meta {
+  display: flex;
   flex-wrap: wrap;
+  gap: 10px 16px;
 }
 
-.news-date {
-  font: 12px/1.4 var(--mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-}
-
-.news-badge {
-  font: 10.5px/1.3 var(--mono);
-  letter-spacing: 0.04em;
-  padding: 2px 7px;
-  border: 1px solid var(--line);
-  color: var(--olive);
-}
-
-.news-badge.is-accepted {
-  border-color: var(--olive);
-  background: color-mix(in srgb, var(--olive) 12%, transparent);
-  color: var(--olive);
-}
-
-.news-badge.is-submission {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  color: var(--accent);
-}
-
-.news-badge.is-progress {
-  border-color: var(--line);
-  background: var(--paper-deep);
-  color: var(--ink);
-}
-
-.news-text {
-  grid-column: 1;
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.75;
-  color: var(--ink);
-}
-
-.news-arrow {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  align-self: center;
-  color: var(--muted);
-  font-size: 15px;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.news-link:hover .news-arrow,
-.news-link:focus-visible .news-arrow {
-  color: var(--accent);
-  transform: translate(3px, -3px);
-}
-
-/* Active Research spotlight card (NISB) */
-.focus-card {
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper-deep) 45%, var(--paper));
-  box-shadow: 4px 5px 0 color-mix(in srgb, var(--ink) 4%, transparent);
-}
-
-.focus-card__art {
-  position: relative;
-  padding: 18px 20px 10px;
-  background: var(--paper-deep);
-  border-bottom: 1px solid var(--soft-line);
-  color: var(--olive);
-}
-
-.focus-card__art .research-art {
-  max-height: 195px;
-}
-
-.focus-card__art .research-art text {
-  display: none;
-}
-
-.focus-card__status {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 9px;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  border: 1px solid var(--line);
-  font: 11px/1.3 var(--mono);
-  color: var(--ink);
-}
-
-.focus-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
-}
-
-.focus-card__body {
-  padding: 22px 24px 24px;
-}
-
-.focus-card__body h3 {
-  font-size: 23px;
-  line-height: 1.3;
-  margin: 0 0 10px;
-}
-
-.focus-card__body > p {
-  font-size: 14.5px;
-  line-height: 1.78;
-  color: var(--muted);
-  margin: 0 0 18px;
-}
-
-.focus-milestones {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--soft-line);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.focus-milestones li {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 10px;
-  align-items: baseline;
-  font-size: 13.5px;
-  line-height: 1.6;
-}
-
-.milestone-step {
-  font: 11px var(--mono);
-  color: var(--muted);
-}
-
-.focus-milestones li.is-current .milestone-step,
-.focus-milestones li.is-current strong {
-  color: var(--accent);
-}
-
-.focus-milestones strong {
-  display: block;
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--ink);
-  margin-bottom: 2px;
-}
-
-.focus-milestones li div > span {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.focus-card__footer {
-  padding-top: 6px;
-}
+.paper-link h3 { margin: 0; line-height: 1.35; }
+.paper-link > span, .paper-link:hover h3 { color: var(--accent); }
+.paper-link .research-art text { display: none; }
+.project-group .status-label { white-space: normal; }
+.project-group .publication-meta .status-label { margin: 0; }
+.timeline-row, .project-group { overflow-wrap: anywhere; }
+.timeline-row h3 a { font: inherit; color: inherit; }
+.timeline-row h3 a:hover, .timeline-row h3 a > span { color: var(--accent); }
+.timeline-row > span { font-variant-numeric: tabular-nums; }
+.timeline-row > span small { display: block; font: inherit; color: var(--olive); }
 
 /* Compact Notebook & Conjectures strip when no posts are published yet */
 .notebook-strip {
@@ -572,11 +355,6 @@ html[lang="zh-CN"] .page-intro h1 {
   padding-top: 2px;
 }
 
-.project-milestones li.is-current .milestone-num,
-.project-milestones li.is-current strong {
-  color: var(--accent);
-}
-
 .project-milestones strong {
   display: block;
   font-size: 13.5px;
@@ -713,10 +491,6 @@ html[lang="zh-CN"] .page-intro h1 {
 
 /* --- Responsive refinements --- */
 @media (max-width: 1100px) {
-  .updates-spread {
-    gap: 36px;
-  }
-
   .notebook-strip {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -727,11 +501,13 @@ html[lang="zh-CN"] .page-intro h1 {
 }
 
 @media (max-width: 800px) {
-  .updates-spread {
-    grid-template-columns: 1fr;
-    gap: 44px;
-    padding-bottom: 48px;
+  .paper-link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
   }
+
+  .paper-link .research-art { display: none; }
+  .paper-link h3 { font-size: 21px; }
 
   .notebook-strip {
     grid-template-columns: 1fr;
@@ -784,10 +560,6 @@ html[lang="zh-CN"] .page-intro h1 {
     font-size: 11.5px;
   }
 
-  .focus-card__body {
-    padding: 18px 18px 20px;
-  }
-
   .project-milestones {
     padding: 14px;
   }
@@ -798,7 +570,6 @@ html[lang="zh-CN"] .page-intro h1 {
     color: #111 !important;
   }
 
-  .focus-card,
   .graduated-card,
   .conjecture-card,
   .notebook-strip {

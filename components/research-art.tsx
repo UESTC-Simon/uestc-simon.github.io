@@ -1,23 +1,6 @@
-type ResearchArtKind = "network" | "flow" | "cad" | "notes" | "neurons" | "loops";
+import type { Project, Publication } from "@/lib/profile";
 
-const neuronCenters = [{ x: 166, y: 157 }, { x: 310, y: 112 }, { x: 339, y: 222 }];
-const neuronBranches = neuronCenters.map((center, index) => {
-  const paths: string[] = [];
-  let step = index * 17;
-  function branch(x: number, y: number, angle: number, length: number, depth: number) {
-    step += 1;
-    const turn = Math.sin(step * 2.34) * 0.24;
-    const nextX = x + Math.cos(angle + turn) * length;
-    const nextY = y + Math.sin(angle + turn) * length;
-    paths.push(`M${x.toFixed(2)} ${y.toFixed(2)}Q${(x + Math.cos(angle) * length * 0.4).toFixed(2)} ${(y + Math.sin(angle) * length * 0.4).toFixed(2)} ${nextX.toFixed(2)} ${nextY.toFixed(2)}`);
-    if (depth > 0) {
-      branch(nextX, nextY, angle + turn - 0.42, length * 0.7, depth - 1);
-      branch(nextX, nextY, angle + turn + 0.45, length * 0.66, depth - 1);
-    }
-  }
-  for (let arm = 0; arm < 6; arm += 1) branch(center.x, center.y, arm * Math.PI / 3 + index * 0.28, index === 0 ? 28 : 19, 3);
-  return paths;
-});
+type ResearchArtKind = Project["kind"] | Publication["artKind"] | "notes";
 
 export default function ResearchArt({
   kind = "network",
@@ -114,13 +97,46 @@ export default function ResearchArt({
         </>
       )}
 
-      {kind === "neurons" && (
-        <>
-          <g stroke={olive} strokeWidth="1"><path d="M166 157C230 193 247 119 310 112C287 158 353 172 339 222C287 251 223 216 166 157" /><path d="M219 190c-7 3-10 11-16 12M250 202c3 6 9 11 15 11" opacity="0.5" /></g>
-          {neuronCenters.map((center, index) => <g key={index} stroke={index === 0 ? accent : ink} strokeLinecap="round"><g strokeWidth="0.75" opacity="0.7">{neuronBranches[index].map((d, branchIndex) => <path key={branchIndex} d={d} />)}</g><path transform={`translate(${center.x} ${center.y})`} d="M-7-3-2-8 4-5 9 0 5 5 0 8-5 4-7-3Z" fill={paper} strokeWidth="1.1" /><circle cx={center.x} cy={center.y} r="2.5" fill={paper} strokeWidth="0.8" /></g>)}
-          <g stroke={olive} strokeWidth="0.6" opacity="0.6"><path d="M70 88c77-59 230-58 306 7" strokeDasharray="2 5" /><path d="m371 89 5 6-7-1M376 214h43v-36" /></g>
-          <g fill={olive} fontFamily="monospace" fontSize="8" letterSpacing="1.3"><text x="79" y="66">STRUCTURE → CONNECTION</text><text x="391" y="168">TRACE</text></g>
-        </>
+      {kind === "training" && (
+        <g stroke={ink} strokeWidth="1.5" strokeLinejoin="round">
+          {[18, 9, 0].map((offset) => (
+            <g key={offset} transform={`translate(${-offset} ${offset})`}>
+              <rect x="94" y="96" width="78" height="92" fill={paper} />
+              <path d="M108 115h50m-50 14h34m-34 14h50m-50 14h42m-42 14h24" stroke={olive} />
+            </g>
+          ))}
+          {[42, 21, 0].map((offset) => (
+            <g key={offset} transform={`translate(268 ${122 + offset})`} fill={paper}>
+              <path d="M-60 0L0-33L60 0V10L0 43L-60 10Z" />
+              <path d="M-60 0L0 33L60 0M0 33V43" />
+              <path d="M-38 0L0-21L38 0L0 21Z" stroke={accent} />
+            </g>
+          ))}
+          <path d="M365 100v91h82M379 175v-23m18 23v-47m18 47v-36m18 36v-68" />
+          <path d="M173 148h24l-7-5m7 5-7 5M330 148h25l-7-5m7 5-7 5M408 207v25H132v-17l-5 7m5-7 5 7" stroke={accent} />
+          <g fill={olive} stroke="none" fontFamily="monospace" fontSize="10" textAnchor="middle">
+            <text x="132" y="69">SYNTHESIS</text>
+            <text x="268" y="69">POST-TRAINING</text>
+            <text x="408" y="69">EVALUATION</text>
+          </g>
+        </g>
+      )}
+
+      {kind === "tools" && (
+        <g stroke={ink} strokeWidth="1.6" strokeLinejoin="round">
+          <rect x="76" y="89" width="152" height="122" fill={paper} />
+          <path d="M76 113h152M91 101h5m7 0h5m7 0h5" />
+          <path d="M104 139l17 15-17 15m26 0h33" stroke={accent} strokeWidth="3" />
+          {[81, 150, 219].map((y) => (
+            <g key={y}>
+              <path d={`M228 150H286V${y}H340`} stroke={olive} />
+              <rect x="340" y={y - 23} width="92" height="46" fill={paper} />
+              <circle cx="361" cy={y} r="7" stroke={accent} />
+              <path d={`M379 ${y - 5}h38m-38 10h24`} />
+            </g>
+          ))}
+          <rect x="270" y="134" width="32" height="32" transform="rotate(45 286 150)" fill={paper} stroke={accent} />
+        </g>
       )}
 
       {kind === "loops" && (

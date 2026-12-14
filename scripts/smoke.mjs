@@ -38,12 +38,12 @@ const checks = [];
 function check(label, run) { checks.push({ label, run }); }
 
 const routes = [
-  { path: '/', heading: /Shiteng Lu/, markers: ['RESEARCH', 'FIELDNOTES', 'GitHub', 'DrawScore', 'NISB'] },
-  { path: '/research', heading: /Questions, made concrete\./, markers: ['CVPR 2027', 'DrawScore', 'ICSE 2027', 'FALCON'] },
-  { path: '/projects', heading: /A workshop for ideas\./, markers: ['CAD', 'NISB', 'Looped'] },
-  { path: '/writing', heading: /A notebook, left open\./, markers: ['Research notes, longer reflections'] },
-  { path: '/about', heading: /Hello, I’m Shiteng\./, markers: ['UESTC', 'Ziyin Liu', 'GitHub'] },
-  { path: '/cv', heading: /Shiteng Lu/, markers: ['CURRICULUM VITAE', 'DrawScore', 'FALCON', 'GitHub'] },
+  { path: '/', heading: /Shiteng Lu/, markers: ['Zhipu', 'LLM post-training', 'Huaxi Shuyi', 'Paseo', 'DrawScore', 'ICSE 2027'], excluded: ['NISB', 'Tsinghua', 'NEURAL STUDIES'] },
+  { path: '/research/', heading: /Model training and evaluation/, markers: ['Med Env Scaling', 'CVPR 2027 · Submitted, Under Review', 'DrawScore', 'ICSE 2027 · Accepted', 'FALCON'] },
+  { path: '/projects/', heading: /AI systems and tools/, markers: ['med_data', 'SFT', 'DPO', 'Paseo', 'Huaxi Shuyi', '2026.10 – 2026.12', 'pending official verification', 'Looped'] },
+  { path: '/writing/', heading: /A notebook, left open\./, markers: ['LLM post-training', 'developer workflows'] },
+  { path: '/about/', heading: /Hello, I’m Shiteng\./, markers: ['UESTC', 'Zhipu', 'Huaxi Shuyi', '2026.10 – 2026.12', 'pending official verification'] },
+  { path: '/cv/', heading: /Shiteng Lu/, markers: ['CURRICULUM VITAE', 'DrawScore', 'FALCON', 'CC Switch', 'paseo-agent-team', '2026.10 – 2026.12', 'pending official verification'] },
 ];
 
 for (const route of routes) check(route.path, async () => {
@@ -52,8 +52,19 @@ for (const route of routes) check(route.path, async () => {
   const html = await response.text();
   const heading = plain(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '');
   if (!route.heading.test(heading)) throw new Error('Expected page heading was not rendered');
+  for (const field of ['name="description"', 'property="og:description"']) {
+    const summary = html.match(new RegExp(`<meta ${field} content="([^"]+)"`))?.[1];
+    if (!summary || !summary.includes('路仕腾') || /Tsinghua|NISB|neuron segmentation/i.test(summary)) {
+      throw new Error(`Missing or outdated ${field}`);
+    }
+  }
   const text = plain(html);
-  if (route.markers.some(marker => !text.includes(marker))) throw new Error('Expected page content was not rendered');
+  for (const marker of route.markers) {
+    if (!text.includes(marker)) throw new Error(`Missing page content: ${marker}`);
+  }
+  for (const marker of route.excluded || []) {
+    if (text.includes(marker)) throw new Error(`Outdated page content: ${marker}`);
+  }
 });
 
 check('/favicon.svg', async () => {

@@ -13,14 +13,6 @@ export type SocialLink = {
   kind: "github" | "scholar";
 };
 
-export type NewsItem = {
-  date: string;
-  kind: "accepted" | "submission" | "progress";
-  badge: Bilingual;
-  text: Bilingual;
-  href: string;
-};
-
 export type Publication = {
   id: string;
   year: string;
@@ -32,10 +24,7 @@ export type Publication = {
   role: Bilingual;
   authors: string;
   artKind: "cad" | "flow" | "network";
-  plateMarker: string;
-  homeTitle: Bilingual;
-  homeLabel: string;
-  homeSummary: Bilingual;
+  featuredDate?: string;
   abstract: Bilingual;
   contribution: Bilingual;
   url: string;
@@ -51,11 +40,13 @@ export type ProjectMilestone = {
 export type Project = {
   id: string;
   number: string;
-  stage: "active" | "graduated" | "conjecture";
+  stage: "active" | "engineering" | "archived" | "graduated" | "conjecture";
   title: Bilingual;
   subtitle: Bilingual;
   status: Bilingual;
-  kind: "geometry" | "neuron" | "loops";
+  kind: "network" | "training" | "flow" | "tools" | "cad" | "loops";
+  experience?: { role: Bilingual; period?: string };
+  showcase?: { category: Bilingual; marker: string };
   tags: string[];
   description: Bilingual;
   details: Bilingual;
@@ -82,28 +73,28 @@ export const profile = {
       kind: "scholar",
     },
   ] as SocialLink[],
-  updated: "2026-11-26",
+  updated: "2026-12-15",
   role: bi(
-    "Undergraduate at UESTC · Research Intern at Tsinghua",
-    "电子科技大学本科生 · 清华大学科研实习生",
+    "Undergraduate at UESTC · Mathematics and Physics",
+    "电子科技大学本科生 · 数理基础科学",
   ),
   shortBio: bi(
-    "Exploring reliable AI, geometric evaluation, and how intelligence learns, remembers, and adapts.",
-    "探索可靠的人工智能与几何评测，也好奇智能如何学习、记忆与适应。",
+    "I work on LLM post-training, medical AI agents and developer tools.",
+    "我专注于大模型后训练、医疗 AI 智能体和开发者工具。",
   ),
   heroNote: bi(
-    "Currently working on 3D EM neuron segmentation (NISB) at Tsinghua, alongside recent work on CAD drawing evaluation (CVPR ’27 sub.) and LLM code safety (ICSE ’27).",
-    "目前在清华大学推进三维电镜神经元分割（NISB）研究，近期工作涵盖基于工程图的 CAD 评测（CVPR 2027 在投）与大语言模型代码安全（ICSE 2027 已录用）。",
+    "I work with Zhipu on synthetic data and reinforcement learning for models that support clinical decisions and patient conversations. I also build Paseo plugins for multi-agent workflows.",
+    "我正与智谱合作，研究数据合成与强化学习如何影响模型在临床决策和医患对话中的表现。我也为 Paseo 开发多智能体协作插件。",
   ),
   bio: bi(
-    "I am an undergraduate studying mathematics and physics at the University of Electronic Science and Technology of China (UESTC), and a research intern in Ziyin Liu’s group at Tsinghua University. My research spans 3D CAD geometry evaluation (DrawScore), language model safety (CodeSpear), spiking neural networks (FALCON), and 3D EM neuron segmentation (NISB).",
-    "我是路仕腾，电子科技大学英才实验学院数理基础科学专业本科生，目前在清华大学刘子寅课题组进行科研实习。我的研究围绕三维 CAD 几何评测（DrawScore）、大语言模型安全（CodeSpear）、脉冲神经网络（FALCON）以及三维电镜神经元分割（NISB）展开。",
+    "I study mathematics and physics at the University of Electronic Science and Technology of China (UESTC). My work in AI engineering spans training data, model evaluation and the tools people use alongside AI agents.",
+    "我是路仕腾，电子科技大学英才实验学院数理基础科学专业本科生。我关注 AI 工程与系统实践，从训练数据的构造、模型效果的评测，到人与智能体协作时使用的工具。",
   ),
   interests: [
-    bi("3D & CAD evaluation", "三维与 CAD 几何评测"),
-    bi("Language model safety", "大语言模型安全"),
-    bi("Connectomics & neuron segmentation", "连接组与神经元分割"),
-    bi("Efficient neural networks", "高效神经网络"),
+    bi("LLM Post-Training", "大模型后训练"),
+    bi("Data Synthesis & RL", "数据合成与强化学习"),
+    bi("Medical AI Agents", "医疗 AI 智能体应用"),
+    bi("AI Systems & Developer Tools", "AI 系统与开发者工具"),
   ],
   education: {
     period: "2024 — 2028",
@@ -118,15 +109,6 @@ export const profile = {
     note: bi(
       "Chengdian Honors Program · Expected graduation: June 2028",
       "“成电英才计划”拔尖创新人才实验班 · 预计 2028 年 6 月毕业",
-    ),
-  },
-  internship: {
-    period: bi("Current", "目前"),
-    title: bi("Research Intern · Tsinghua University", "科研实习 · 清华大学"),
-    group: bi("Ziyin Liu’s Research Group", "刘子寅课题组"),
-    note: bi(
-      "Working on 3D EM neuron segmentation benchmarking (NISB), split-error diagnosis, and inference-time graph bridging.",
-      "参与三维电镜神经元分割基准（NISB）研究，聚焦断口分裂误差诊断与推理时图桥接优化。",
     ),
   },
   awards: [
@@ -155,51 +137,10 @@ export const profile = {
       org: bi("Lanqiao Cup", "蓝桥杯"),
     },
   ],
-  skills: ["Python", "C++", "PyTorch", "PyTorch Connectomics", "Linux", "Git", "LaTeX", "lmms-eval"],
+  skills: ["Python", "C++", "PyTorch", "Linux", "Git", "LaTeX", "lmms-eval"],
 };
 
-export const news: NewsItem[] = [
-  {
-    date: "2026.11",
-    kind: "submission",
-    badge: bi("CVPR ’27 Sub.", "CVPR 2027 在投"),
-    text: bi(
-      "DrawScore (co-first author) submitted to CVPR 2027, with preprint on arXiv and open-source code released on GitHub.",
-      "共同第一作者论文 DrawScore 已投稿至 CVPR 2027，arXiv 预印本与 GitHub 代码库同步开源。",
-    ),
-    href: "/research#drawscore",
-  },
-  {
-    date: "2026.11",
-    kind: "progress",
-    badge: bi("NISB", "NISB 进展"),
-    text: bi(
-      "Completed controlled ablations comparing affinity gap-bridging vs. 3D EM linkers on NISB; advancing size-aware bridging.",
-      "在 NISB 基准上完成纯亲和力断口桥接与 3D EM 续接器的严格消融，正推进按片段尺度权衡的续接方案。",
-    ),
-    href: "/projects#nisb",
-  },
-  {
-    date: "2026.06",
-    kind: "accepted",
-    badge: bi("ICSE ’27", "ICSE 2027 录用"),
-    text: bi(
-      "Grammar-Constrained Decoding Can Jailbreak LLMs into Generating Malicious Code (co-first author) accepted to ICSE 2027.",
-      "共同第一作者论文（语法约束解码越狱 LLM 代码安全研究）被 ICSE 2027 录用。",
-    ),
-    href: "/research#codespear",
-  },
-  {
-    date: "2026",
-    kind: "submission",
-    badge: bi("TPAMI Sub.", "TPAMI 在投"),
-    text: bi(
-      "FALCON (second author), studying low-latency ANN-to-SNN conversion and multimodal evaluation, is under review at TPAMI.",
-      "第二作者论文 FALCON（低时间步脉冲神经网络转换与多模态评测）投稿至 TPAMI 审稿中。",
-    ),
-    href: "/research#falcon",
-  },
-];
+const drawScoreVenue = bi("CVPR 2027 · Submitted, Under Review", "CVPR 2027 · 已投稿，审稿中");
 
 export const publications: Publication[] = [
   {
@@ -209,22 +150,13 @@ export const publications: Publication[] = [
       "DrawScore: Evaluating Generated CAD Models against Engineering Drawings",
     tag: "CAD EVALUATION",
     tagLabel: bi("CAD Evaluation", "CAD 几何评测"),
-    venue: bi("CVPR 2027 · Under review", "CVPR 2027 · 在投"),
+    venue: drawScoreVenue,
     statusTone: "review",
     role: bi("Co-first author", "共同第一作者"),
     authors:
       "Haorui Chen, Shiteng Lu, Zhanyu Guo, Zaixi Li, Yunhe Ni, Yaosong Du, Yichen Xiang, Xiande Huang, Rui Huang",
     artKind: "cad",
-    plateMarker: "PROJECTION / CURVES / VERIFIER",
-    homeTitle: bi(
-      "Evaluating CAD like an engineer.",
-      "像工程师一样评估 CAD 几何。",
-    ),
-    homeLabel: "DrawScore · Three-View Engineering Drawings",
-    homeSummary: bi(
-      "Projects generated CAD models into three orthographic views with saturating curve penalties—exposing local defects volumetric metrics miss.",
-      "将生成的 CAD 模型投影为含隐藏线的三视图并引入饱和曲线惩罚，精准捕捉体积指标容易忽视的局部制造缺陷。",
-    ),
+    featuredDate: "2026.11",
     abstract: bi(
       "Volumetric IoU, Chamfer Distance, and surface F-score often overlook small yet manufacturing-critical local errors such as a misplaced hole or a missing slot. We formalize 3D geometric metrics into a unified integral form to explain why local error weights decay rapidly with size, and introduce DrawScore—comparing three-view orthographic engineering drawings (visible and hidden lines) with a saturating curve penalty. DrawScore exposes structural failures hidden by conventional metrics and serves as both a reinforcement learning reward and a test-time verifier.",
       "体积 IoU、Chamfer 距离和表面 F-score 等传统 3D 指标往往难以惩罚体积占比极小却足以破坏可制造性的局部缺陷（如错位孔洞或缺失槽口）。我们将几何相似性指标统一至积分形式，揭示局部误差权重随尺度快速衰减的根源，并提出基于三视图工程投影（含可见线与隐藏线）与饱和曲线惩罚的 DrawScore。该指标既能暴露被传统指标掩盖的结构性错误，也可直接用作强化学习奖励与推理时验证器。",
@@ -256,16 +188,7 @@ export const publications: Publication[] = [
     role: bi("Co-first author", "共同第一作者"),
     authors: "Yitong Zhang, Shiteng Lu, Jia Li",
     artKind: "flow",
-    plateMarker: "CODE / CONSTRAINT / SAFETY",
-    homeTitle: bi(
-      "The safety of constrained generation.",
-      "约束生成的安全边界。",
-    ),
-    homeLabel: "Grammar-Constrained Decoding",
-    homeSummary: bi(
-      "Investigates how grammar-constrained decoding bypasses safety alignment in LLMs across open-weight models and closed APIs.",
-      "系统研究语法约束解码如何影响大语言模型的安全对齐边界，并在开源模型与闭源 API 上开展全面评测。",
-    ),
+    featuredDate: "2026.06",
     abstract: bi(
       "An investigation of how grammar-constrained decoding interacts with safety alignment in large language models, with systematic evaluations across open models and closed APIs.",
       "研究语法约束解码对大语言模型安全对齐的影响，并在开源模型与闭源 API 上开展系统评测。",
@@ -296,13 +219,6 @@ export const publications: Publication[] = [
     role: bi("Second author", "第二作者"),
     authors: "",
     artKind: "network",
-    plateMarker: "SPIKES / EFFICIENCY / VISION",
-    homeTitle: bi("Efficient, spiking intelligence.", "高效的脉冲智能。"),
-    homeLabel: "FALCON · ANN-to-SNN",
-    homeSummary: bi(
-      "Studies ANN-to-SNN conversion at low timesteps and extends systematic evaluation to vision-language benchmarks.",
-      "研究低时间步条件下的 ANN-to-SNN 转换方法，并将系统评测拓展至视觉语言多模态任务。",
-    ),
     abstract: bi(
       "Studying ANN-to-SNN conversion at low timesteps and extending evaluation to vision-language tasks.",
       "研究低时间步条件下的 ANN-to-SNN 转换，并将评测扩展至视觉语言任务。",
@@ -318,67 +234,123 @@ export const publications: Publication[] = [
 
 export const projects: Project[] = [
   {
-    id: "nisb",
+    id: "med-env-scaling",
     number: "01",
     stage: "active",
-    title: bi("Tracing neural structure", "追踪神经结构"),
-    subtitle: bi(
-      "NISB · 3D Neuron Segmentation Benchmarking",
-      "NISB · 三维神经元分割评测与优化",
-    ),
-    status: bi("Active · Tsinghua Internship", "进行中 · 清华科研实习"),
-    kind: "neuron",
-    tags: ["Connectomics", "PyTC", "Affinity Bridging", "3D EM", "Inference"],
+    title: bi("Medical LLM post-training", "医疗大模型后训练"),
+    subtitle: bi("Zhipu · Med Env Scaling / med_data", "智谱合作 · Med Env Scaling / med_data"),
+    status: bi("In progress", "进行中"),
+    experience: { role: bi("Zhipu collaboration · Medical LLM post-training", "智谱合作 · 医疗大模型后训练") },
+    showcase: { category: bi("LLM Post-Training", "大模型后训练"), marker: "DATA / TRAINING / EVAL" },
+    kind: "training",
+    tags: ["Med Env Scaling", "med_data", "SFT", "DPO", "RL"],
     description: bi(
-      "Reproducing, diagnosing, and improving 3D electron-microscopy neuron reconstruction on NISB, targeting non-touching split errors through inference-time graph bridging.",
-      "围绕 NISB 三维电镜神经元分割基准开展复现、误差诊断与推理时后处理优化，重点攻克非接触断口造成的错误分裂问题。",
+      "In collaboration with Zhipu, I work on how medical language models handle clinical decisions and conversations with patients.",
+      "我与智谱合作，研究如何通过后训练改善医疗大模型在临床决策与患者交互两类任务中的表现。",
     ),
     details: bi(
-      "I have reproduced the PyTorch Connectomics (PyTC) + GASP segmentation baseline under strict validation/test isolation, constructed full-volume non-touching gap-candidate pools, and conducted controlled ablations comparing pure affinity path-bridging against 3D EM-conditioned neural linkers. Current work focuses on size-aware cost-benefit gap bridging and fast CPU screening before scaling to cross-validated neural linkers and false-merge correction. Quantitative leaderboard numbers remain internal while experiments are ongoing.",
-      "已在严格的验证集/测试集隔离协议下完成 PyTorch Connectomics (PyTC) + GASP 分割基线复现，构建全卷非面接触断口几何候选池，并完成纯亲和力路径桥接与 3D EM 神经续接器的控制变量消融。目前正推进按片段尺度权衡收益的纯 CPU 快检与断口续接方案，随后将视结果迭代分折续接器与错误合并修复。实验推进期间暂不在此公开具体刷榜数值。",
+      "Med Env Scaling / med_data focuses on clinical decision-making and patient interaction. The work covers data synthesis, SFT, DPO and RL, with evaluation across multiple medical benchmarks.",
+      "Med Env Scaling / med_data 面向临床决策与患者交互，涵盖数据合成、SFT、DPO、RL 训练及多项医疗基准评测。",
     ),
     milestones: [
       {
-        phase: bi("Baseline & Isolation", "基线复现与隔离"),
-        text: bi(
-          "Reproduced PyTC + GASP GRN3 baseline and locked strict validation/test-set isolation protocols.",
-          "完整复现 PyTC + GASP 分割基线，建立严格的测试集隔离与独立复算核验机制。",
-        ),
+        phase: bi("Data synthesis", "数据合成"),
+        text: bi("Synthesize training examples for clinical decisions and patient dialogues.", "围绕临床决策和医患对话场景合成训练样本。"),
       },
       {
-        phase: bi("Gap Audit & Ablation", "断口审计与消融"),
-        text: bi(
-          "Built non-touching gap candidate pools and ran controlled ablations comparing pure affinity ranking against 3D EM neural linkers.",
-          "构建非面接触断口候选池，完成纯亲和力桥接与 3D EM 神经续接器的严格消融，定位稀疏断口下的泛化瓶颈。",
-        ),
+        phase: bi("Post-training", "后训练"),
+        text: bi("Explore supervised fine-tuning (SFT), direct preference optimization (DPO) and reinforcement learning (RL).", "探索监督微调（SFT）、直接偏好优化（DPO）和强化学习（RL）。"),
       },
       {
-        phase: bi("Next · Size-Aware Bridging", "当前推进 · 尺度感知续接"),
-        text: bi(
-          "Developing size-aware cost-benefit bridging and tabular/path scoring on CPU before cross-validated v2 linkers and false-merge repair.",
-          "推进按片段体积权衡得失的纯 CPU 快检与表格/路径特征打分，为下一阶段分折续接器与误合并修复奠定基础。",
-        ),
+        phase: bi("Evaluation", "模型评测"),
+        text: bi("Compare model performance across multiple medical benchmarks.", "在多项医疗基准上比较模型表现。"),
       },
     ],
   },
   {
-    id: "cad",
+    id: "huaxi",
     number: "02",
+    stage: "engineering",
+    title: bi("Specialty drug review agent", "医保特药审核智能体"),
+    subtitle: bi("Huaxi Shuyi (华西数医) · AI engineering internship", "华西数医 · AI 工程实习"),
+    status: bi("Fully delivered", "已完成全部交付"),
+    experience: { role: bi("Huaxi Shuyi (华西数医) · AI engineering intern", "华西数医 · AI 工程实习") },
+    showcase: { category: bi("Medical AI", "医疗 AI"), marker: "OCR / LLM / KNOWLEDGE BASE" },
+    kind: "flow",
+    tags: ["Browser Extension", "OCR", "LLM", "Knowledge Base"],
+    description: bi(
+      "I independently built an insurance review workbench combining a browser extension, OCR, an LLM and a knowledge base.",
+      "我独立构建并交付了医保特药审核工作台，整合浏览器扩展、OCR、大模型和知识库，方便审核人员核对材料。",
+    ),
+    details: bi(
+      "I independently delivered the specialty drug insurance review agent, integrating a browser extension, OCR, an LLM and a knowledge base. I also completed data de-identification and adapted the workbench to meet security requirements.",
+      "独立开发医保特药审核工作台，集成浏览器扩展、OCR、LLM 与知识库，完成数据脱敏与安全适配，并交付全部功能。",
+    ),
+  },
+  {
+    id: "paseo",
+    number: "03",
+    stage: "engineering",
+    title: bi("Paseo plugins", "Paseo 插件生态"),
+    subtitle: bi("Multi-agent collaboration and developer workflows", "多智能体协作与开发者工作流"),
+    status: bi("Open source", "开源"),
+    showcase: { category: bi("Developer Tools", "开发者工具"), marker: "AGENTS / PROVIDERS / TOOLS" },
+    kind: "tools",
+    tags: ["Paseo", "Multi-Agent", "Developer Tools"],
+    description: bi(
+      "I build plugins that help developers coordinate multiple agents and switch model providers within Paseo.",
+      "我为 Paseo 开发插件，方便开发者在同一工作流中协调多个智能体、切换模型服务商。",
+    ),
+    details: bi(
+      "My Paseo plugins include paseo-agent-team for multi-agent collaboration and paseo-provider-switch for switching providers. I also contribute to CC Switch.",
+      "我开发了用于多智能体协作的 paseo-agent-team 和用于切换模型服务商的 paseo-provider-switch，也参与了开源项目 CC Switch。",
+    ),
+    links: [
+      { label: bi("paseo-agent-team", "paseo-agent-team"), href: "https://github.com/UESTC-Simon/paseo-agent-team", external: true },
+      { label: bi("paseo-provider-switch", "paseo-provider-switch"), href: "https://github.com/UESTC-Simon/paseo-provider-switch", external: true },
+      { label: bi("CC Switch", "CC Switch"), href: "https://github.com/farion1231/cc-switch", external: true },
+    ],
+  },
+  {
+    id: "nisb",
+    number: "04",
+    stage: "archived",
+    title: bi("Tsinghua University · Ziyin Liu’s group", "清华大学 · 刘子寅课题组"),
+    subtitle: bi("Neurite Instance Segmentation Benchmark (NISB)", "NISB Benchmark"),
+    status: bi("Ended", "已结束"),
+    experience: {
+      period: "2026.10 – 2026.12",
+      role: bi("Tsinghua University · Research intern in Ziyin Liu’s group", "清华大学刘子寅课题组 · 科研实习"),
+    },
+    kind: "network",
+    tags: ["NISB", "NeuroWeave"],
+    description: bi(
+      "Neurite Instance Segmentation Benchmark (NISB) · 1st on the NISB public leaderboard (NeuroWeave, pending official verification).",
+      "Neurite Instance Segmentation Benchmark (NISB) 公开榜单第一名（NeuroWeave，待官方最终复核）。",
+    ),
+    details: bi(
+      "I reproduced the segmentation baseline, diagnosed split errors and compared inference-time graph bridging methods.",
+      "完成分割基线复现、错误分裂诊断和推理时图桥接方案的对比实验。",
+    ),
+  },
+  {
+    id: "cad",
+    number: "05",
     stage: "graduated",
-    title: bi("Geometry, measured", "几何与度量"),
+    title: bi("DrawScore", "DrawScore"),
     subtitle: bi(
       "DrawScore · CAD Geometry Evaluation",
       "DrawScore · CAD 几何评估",
     ),
-    status: bi("Submitted · CVPR 2027", "已投稿 · CVPR 2027"),
-    kind: "geometry",
+    status: drawScoreVenue,
+    kind: "cad",
     tags: ["CAD", "DrawScore", "Three-View Projection", "Benchmarking"],
     description: bi(
-      "Graduated from an ongoing benchmark investigation to a co-first-author CVPR 2027 submission with an open-source codebase and arXiv preprint.",
-      "已从前期基准探索推进为共同第一作者论文投稿至 CVPR 2027，并同步公开 arXiv 预印本与开源代码库。",
+      "As co-first author, I helped develop DrawScore, a metric that evaluates generated CAD models against engineering drawings. The preprint and code are public.",
+      "作为共同第一作者，我参与提出了基于工程图的 CAD 生成模型评测指标 DrawScore，已公开预印本和代码。",
     ),
     details: bi(
-      "Formalizes volumetric and surface CAD metrics in a unified integral form and introduces DrawScore, comparing visible and hidden lines across three orthographic projections with a saturating curve penalty.",
+      "DrawScore compares visible and hidden lines across three orthographic projections using a saturating curve penalty. We evaluated it as a reinforcement learning reward and a test-time verifier.",
       "将体积与表面类 CAD 指标统一到积分形式分析局部误差衰减问题，提出基于三视图可见线与隐藏线投影及饱和曲线惩罚的 DrawScore，并验证其作为强化学习奖励与推理时验证器的效果。",
     ),
     links: [

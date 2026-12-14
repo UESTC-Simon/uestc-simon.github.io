@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { news, profile, projects, publications } from "@/lib/profile";
+import { profile, projects, publications } from "@/lib/profile";
 import { posts } from "@/lib/posts";
 import { useSite } from "./site-shell";
 import Portrait from "./portrait";
-import NeuralField from "./neural-field";
+import SystemsField from "./systems-field";
 import ResearchArt from "./research-art";
 import { PostCard } from "./writing";
 
@@ -89,7 +89,7 @@ export default function HomePage() {
   const featured =
     posts.find((post) => !post.draft && post.lang === lang) ??
     posts.find((post) => !post.draft);
-  const nisb = projects.find((project) => project.id === "nisb");
+
 
   return (
     <div className="page-width home-page">
@@ -98,8 +98,8 @@ export default function HomePage() {
           <p className="eyebrow">
             <span className="hero-kicker-dot" aria-hidden="true" />
             {lang === "en"
-              ? "RESEARCHER · BUILDER · CURIOUS MIND"
-              : "研究 · 创造 · 保持好奇"}
+              ? "AI ENGINEERING · SYSTEMS & TOOLS"
+              : "AI 工程 · 系统实践与开发者工具"}
           </p>
           <h1 id="home-title">
             {profile.name}
@@ -125,12 +125,12 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hero-actions">
-            <Link className="button primary" href="/research">
-              {lang === "en" ? "Explore my research" : "了解我的研究"}
+            <Link className="button primary" href="/projects">
+              {lang === "en" ? "Explore projects" : "查看项目"}
               <span aria-hidden="true">↗</span>
             </Link>
-            <Link className="text-link" href="/projects">
-              {lang === "en" ? "Active projects" : "查看项目进展"}
+            <Link className="text-link" href="/research">
+              {lang === "en" ? "Research papers" : "研究论文"}
               <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -161,7 +161,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hero-visual">
-          <NeuralField lang={lang} />
+          <SystemsField lang={lang} />
         </div>
       </section>
 
@@ -187,183 +187,84 @@ export default function HomePage() {
         <div className="showcase-heading">
           <div>
             <p className="eyebrow">
-              01 / {lang === "en" ? "SELECTED RESEARCH" : "代表研究"}
+              01 / {lang === "en" ? "SELECTED PROJECTS" : "精选项目"}
             </p>
             <h2 id="selected-title">
               {lang === "en" ? (
-                <>
-                  Ideas, put to <em>the test.</em>
-                </>
+                <>From training data to <em>everyday tools.</em></>
               ) : (
-                <>
-                  让想法，<em>经受检验。</em>
-                </>
+                <>从训练数据到<em>日常工具。</em></>
               )}
             </h2>
           </div>
-          <Link className="showcase-link" href="/research">
-            {lang === "en" ? "All research & BibTeX" : "全部论文与引用"}
+          <Link className="showcase-link" href="/projects">
+            {lang === "en" ? "All projects" : "全部项目"}
             <span aria-hidden="true">↗</span>
           </Link>
         </div>
         <div className="research-tiles">
-          {publications.slice(0, 3).map((publication, index) => (
+          {projects.map((project) => project.showcase && (
             <Link
-              key={publication.id}
+              key={project.id}
               className="research-tile"
-              href={`/research#${publication.id}`}
-              aria-label={`${publication.title} — ${publication.venue[lang]}`}
+              href={`/projects#${project.id}`}
             >
               <div className="research-tile__top">
-                <span>
-                  0{index + 1} / {publication.tag}
-                </span>
+                <span>{project.number} / {project.showcase.category[lang]}</span>
                 <span aria-hidden="true">↗</span>
               </div>
               <div className="research-tile__art">
-                <ResearchArt kind={publication.artKind} />
+                <ResearchArt kind={project.kind} />
                 <span className="plate-marker" aria-hidden="true">
-                  {publication.plateMarker}
+                  {project.showcase.marker}
                 </span>
               </div>
               <div className="research-tile__copy">
                 <div className="research-tile__badges">
-                  <span
-                    className={`research-tile__status ${
-                      publication.statusTone === "accepted" ? "is-accepted" : ""
-                    }`}
-                  >
-                    {publication.venue[lang]}
-                  </span>
-                  <span className="research-tile__role">
-                    {publication.role[lang]}
+                  <span className={`research-tile__status ${project.stage === "active" ? "" : "is-secondary"}`}>
+                    {project.status[lang]}
                   </span>
                 </div>
-                <h3>{publication.homeTitle[lang]}</h3>
-                <p className="research-tile__label">{publication.homeLabel}</p>
+                <h3>{project.title[lang]}</h3>
+                <p className="research-tile__label">{project.subtitle[lang]}</p>
                 <div className="research-tile__summary">
-                  <p>{publication.homeSummary[lang]}</p>
+                  <p>{project.description[lang]}</p>
                 </div>
                 <div className="research-tile__action">
                   <span className="tile-action-label">
-                    {lang === "en" ? "Read the research" : "了解这项研究"}
+                    {lang === "en" ? "Project details" : "查看项目详情"}
                   </span>
-                  <span className="tile-action-meta">
-                    {publication.url ? "arXiv" : ""}
-                    {publication.url && publication.codeUrl ? " · " : ""}
-                    {publication.codeUrl ? "Code" : ""}
-                    <span className="tile-action-arrow" aria-hidden="true">→</span>
-                  </span>
+                  <span aria-hidden="true">→</span>
                 </div>
               </div>
             </Link>
           ))}
         </div>
-        <div className="showcase-footer">
-          <span>
-            {lang === "en"
-              ? "CAD EVALUATION · LLM SAFETY · EFFICIENT AI"
-              : "CAD 几何评测 · 模型安全 · 高效神经网络"}
-          </span>
-          <span aria-hidden="true">↳</span>
-          <span>
-            {lang === "en"
-              ? "Questions that connect the work."
-              : "让问题，连接不同的研究。"}
-          </span>
-        </div>
       </section>
 
-      <section
-        className="updates-spread"
-        data-reveal
-        aria-labelledby="updates-title"
-      >
-        <div className="updates-column">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">
-                02 / {lang === "en" ? "RECENT UPDATES" : "近期动态"}
-              </p>
-              <h2 id="updates-title">
-                {lang === "en" ? "Progress log." : "研究进度记录。"}
-              </h2>
-            </div>
-            <Link className="small-link" href="/cv">
-              {lang === "en" ? "Full CV" : "完整简历"} <span aria-hidden="true">↗</span>
-            </Link>
+      <section className="selected-papers" data-reveal aria-labelledby="papers-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">02 / {lang === "en" ? "RESEARCH" : "研究"}</p>
+            <h2 id="papers-title">{lang === "en" ? "Selected papers" : "代表论文"}</h2>
           </div>
-          <ol className="news-list">
-            {news.map((item, idx) => (
-              <li key={`${item.date}-${idx}`} className="news-item">
-                <Link href={item.href} className="news-link">
-                  <div className="news-meta">
-                    <time className="news-date">{item.date}</time>
-                    <span className={`news-badge is-${item.kind}`}>
-                      {item.badge[lang]}
-                    </span>
-                  </div>
-                  <p className="news-text">{item.text[lang]}</p>
-                  <span className="news-arrow" aria-hidden="true">↗</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <Link className="small-link" href="/research">
+            {lang === "en" ? "All papers & BibTeX" : "全部论文与引用"} <span aria-hidden="true">↗</span>
+          </Link>
         </div>
-
-        <div className="focus-column">
-          <div className="section-heading">
+        {publications.map((paper) => paper.featuredDate && (
+          <Link className="paper-link" href={`/research#${paper.id}`} key={paper.id}>
+            <ResearchArt kind={paper.artKind} />
             <div>
-              <p className="eyebrow">
-                {lang === "en" ? "ACTIVE RESEARCH" : "当前主力项目"}
-              </p>
-              <h2>
-                {lang === "en" ? "On the bench now." : "正在推进。"}
-              </h2>
+              <div className="publication-meta">
+                <span>{paper.featuredDate} · {paper.role[lang]}</span>
+                <span className={`status-pill is-${paper.statusTone}`}>{paper.venue[lang]}</span>
+              </div>
+              <h3>{paper.title}</h3>
             </div>
-            <Link className="small-link" href="/projects">
-              {lang === "en" ? "All projects" : "全部项目"} <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-
-          {nisb ? (
-            <article className="focus-card">
-              <div className="focus-card__art">
-                <ResearchArt
-                  kind="neurons"
-                  label={nisb.subtitle[lang]}
-                />
-                <span className="focus-card__status">
-                  <span className="focus-dot" aria-hidden="true" />
-                  {nisb.status[lang]}
-                </span>
-              </div>
-              <div className="focus-card__body">
-                <h3>{nisb.subtitle[lang]}</h3>
-                <p>{nisb.description[lang]}</p>
-                {nisb.milestones ? (
-                  <ol className="focus-milestones">
-                    {nisb.milestones.map((m, i) => (
-                      <li key={m.phase.en} className={i === nisb.milestones!.length - 1 ? "is-current" : ""}>
-                        <span className="milestone-step">0{i + 1}</span>
-                        <div>
-                          <strong>{m.phase[lang]}</strong>
-                          <span>{m.text[lang]}</span>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                <div className="focus-card__footer">
-                  <Link className="text-link" href="/projects#nisb">
-                    {lang === "en" ? "Read project details" : "查看项目详情"}
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ) : null}
-        </div>
+            <span aria-hidden="true">↗</span>
+          </Link>
+        ))}
       </section>
 
       {featured ? (
@@ -429,8 +330,8 @@ export default function HomePage() {
           </div>
           <p className="notebook-strip__copy">
             {lang === "en"
-              ? "Long-form research essays are being drafted for the notebook; speculative ideas like Looped Transformers live under Open Conjectures."
-              : "研究复盘与长篇随笔正在整理中；尚未投入实验的早期构思（如循环 Transformer）则记录在开放猜想栏目里。"}
+              ? "This notebook is for post-training experiments and engineering notes. My open questions about Looped Transformers are in Projects."
+              : "这里将记录后训练实验与工程实践。关于循环 Transformer 的想法收录在项目页的开放猜想中。"}
           </p>
           <div className="notebook-strip__links">
             <Link className="small-link" href="/projects#loops">
@@ -451,19 +352,13 @@ export default function HomePage() {
         aria-labelledby="home-about-title"
       >
         <span className="eyebrow">
-          04 / {lang === "en" ? "BEYOND THE WORK" : "研究之外"}
+          04 / {lang === "en" ? "BACKGROUND" : "个人背景"}
         </span>
         <div>
           <h2 id="home-about-title">
-            {lang === "en"
-              ? "A person behind the papers."
-              : "论文背后，也有日常。"}
+            {lang === "en" ? "About me" : "关于我"}
           </h2>
-          <p>
-            {lang === "en"
-              ? "I study mathematics and physics at UESTC and do research in Ziyin Liu’s group at Tsinghua. This site is a living record of the questions, code, and experiments along the way."
-              : "我在电子科技大学学习数理基础科学，也在清华大学刘子寅课题组参与科研。这份主页记录一路上的问题、代码与实验进展。"}
-          </p>
+          <p>{profile.bio[lang]}</p>
         </div>
         <Link href="/about" className="text-link">
           {lang === "en" ? "More about me" : "更多关于我"}
