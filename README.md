@@ -1,6 +1,6 @@
-# Shiteng Lu · Research & Fieldnotes
+# Shiteng Lu · AI Systems & Tools
 
-Personal academic website for Shiteng Lu / 路仕腾.
+Personal website for Shiteng Lu / 路仕腾.
 
 Published with GitHub Pages at https://uestc-simon.github.io/ .
 
@@ -26,4 +26,4 @@ Edit `lib/profile.ts` to update profile, research, projects and contact links. A
 
 Post frontmatter requires title, slug, date (YYYY-MM-DD), lang (en or zh), summary, category. Tags use a JSON string array. Draft defaults to true. The two included examples are unpublished writing templates.
 
-The neural illustration supports pointer exploration, selection, pause/reset and reduced-motion preferences. The site includes Chinese/English UI, light/dark reading, printable CV and RSS.
+The AI systems illustration supports pointer exploration, selection, pause/reset and reduced-motion preferences. The site includes Chinese/English UI, light/dark reading, printable CV and RSS.

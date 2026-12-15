@@ -6,6 +6,7 @@ import {
   profile,
   publications,
   projects,
+  type Project,
   type Publication,
 } from "@/lib/profile";
 import { useSite } from "./site-shell";
@@ -240,13 +241,18 @@ export function ResearchPage() {
         eyebrow={lang === "en" ? "01 / RESEARCH" : "01 / 研究"}
         title={
           lang === "en"
-            ? "Questions, made concrete."
-            : "把问题，变成具体的研究。"
+            ? "Model training and evaluation"
+            : "模型训练与评测"
         }
       >
         {lang === "en"
-          ? "Work on 3D CAD geometry evaluation, language model safety, and efficient spiking neural networks."
-          : "围绕三维 CAD 几何评测、大语言模型安全与高效脉冲神经网络开展研究。"}
+          ? "I’m working with Zhipu on medical LLM post-training, from data synthesis and reinforcement learning to evaluation across medical benchmarks. My papers cover CAD generation metrics, language model safety and efficient inference."
+          : "我正与智谱合作开展医疗大模型后训练，重点关注数据合成、强化学习与多医疗基准评测。下方论文涵盖 CAD 生成模型评测指标、大模型安全与高效推理。"}
+        <p>
+          <Link className="text-link" href="/projects#med-env-scaling">
+            {lang === "en" ? "Med Env Scaling project" : "查看 Med Env Scaling 项目"} <Arrow />
+          </Link>
+        </p>
       </PageIntro>
       <div
         className="filter-tabs"
@@ -294,11 +300,11 @@ export function ResearchPage() {
       <div className="editorial-note">
         <p>
           {lang === "en"
-            ? "For active lab benchmarks like NISB and speculative conjectures, see the project workshop."
-            : "正在推进的科研基准（如 NISB）与开放性研究猜想，收录在项目页面中。"}
+            ? "My engineering work includes a medical insurance review agent and Paseo plugins."
+            : "工程项目包括医保特药审核智能体和 Paseo 开发者插件。"}
         </p>
         <Link href="/projects" className="text-link">
-          {lang === "en" ? "Explore projects & conjectures" : "浏览项目与猜想"}{" "}
+          {lang === "en" ? "Explore projects" : "浏览项目"}{" "}
           <Arrow />
         </Link>
       </div>
@@ -310,43 +316,36 @@ export function ResearchPage() {
 export function ProjectsPage() {
   const { lang } = useSite();
   const activeProjects = projects.filter((p) => p.stage === "active");
-  const graduatedProjects = projects.filter((p) => p.stage === "graduated");
+  const groups: { stage: Project["stage"]; title: string }[] = [
+    { stage: "engineering", title: lang === "en" ? "Engineering & open source" : "工程交付与开源" },
+    { stage: "archived", title: lang === "en" ? "Past research experience" : "过往科研经历" },
+    { stage: "graduated", title: lang === "en" ? "Research papers" : "论文项目" },
+  ];
   const conjectures = projects.filter((p) => p.stage === "conjecture");
 
   return (
     <div className="page-width">
       <PageIntro
         eyebrow={lang === "en" ? "02 / PROJECTS" : "02 / 项目"}
-        title={lang === "en" ? "A workshop for ideas." : "想法的实验场。"}
+        title={lang === "en" ? "AI systems and tools" : "AI 系统与工具"}
       >
         {lang === "en"
-          ? "Active benchmarks in progress, work that graduated into papers, and open conjectures kept for future exploration."
-          : "记录正在推进的科研项目、已成文投稿的阶段成果，以及留待日后检验的开放研究猜想。"}
+          ? "My current focus is medical LLM post-training. I also build agents for healthcare workflows and open-source tools for developers."
+          : "当前重点是医疗大模型后训练。我也关注智能体如何融入医疗工作流程，并为开发者构建开源工具。"}
       </PageIntro>
 
       <section className="project-group" aria-labelledby="active-projects-heading">
         <div className="project-group__header">
           <p className="eyebrow" id="active-projects-heading">
-            {lang === "en" ? "ACTIVE RESEARCH" : "进行中的研究"}
+            {lang === "en" ? "Current focus" : "当前重点"}
           </p>
-          <span>
-            {lang === "en"
-              ? "Currently under active experimentation"
-              : "当前正在主力投入"}
-          </span>
         </div>
         <div className="project-list">
           {activeProjects.map((project) => (
             <article className="project-item" id={project.id} key={project.id}>
               <figure className="project-image">
                 <ResearchArt
-                  kind={
-                    project.kind === "geometry"
-                      ? "cad"
-                      : project.kind === "neuron"
-                        ? "neurons"
-                        : "loops"
-                  }
+                  kind={project.kind}
                   className="project-plate"
                   label={project.subtitle[lang]}
                 />
@@ -359,7 +358,7 @@ export function ProjectsPage() {
                 <div className="publication-meta">
                   <span>
                     {project.number} /{" "}
-                    {lang === "en" ? "ACTIVE BENCHMARK" : "主力项目"}
+                    {lang === "en" ? "LLM POST-TRAINING" : "大模型后训练"}
                   </span>
                   <span className="status-label is-active">
                     {project.status[lang]}
@@ -373,14 +372,7 @@ export function ProjectsPage() {
                 {project.milestones ? (
                   <ol className="project-milestones">
                     {project.milestones.map((m, idx) => (
-                      <li
-                        key={m.phase.en}
-                        className={
-                          idx === project.milestones!.length - 1
-                            ? "is-current"
-                            : ""
-                        }
-                      >
+                      <li key={m.phase.en}>
                         <span className="milestone-num">0{idx + 1}</span>
                         <div>
                           <strong>{m.phase[lang]}</strong>
@@ -398,13 +390,6 @@ export function ProjectsPage() {
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
-                <details className="contribution">
-                  <summary>
-                    {lang === "en" ? "Technical overview" : "技术细节与当前状态"}{" "}
-                    <span aria-hidden="true">+</span>
-                  </summary>
-                  <p>{project.details[lang]}</p>
-                </details>
                 <a
                   className="small-link"
                   href={`mailto:${profile.email}?subject=${encodeURIComponent(
@@ -420,43 +405,33 @@ export function ProjectsPage() {
         </div>
       </section>
 
-      {graduatedProjects.length > 0 ? (
-        <section
-          className="project-group"
-          aria-labelledby="graduated-projects-heading"
-        >
+      {groups.map(({ stage, title }) => (
+        <section className="project-group" key={stage} aria-labelledby={`${stage}-heading`}>
           <div className="project-group__header">
-            <p className="eyebrow" id="graduated-projects-heading">
-              {lang === "en" ? "GRADUATED TO PAPER" : "已成文投稿"}
-            </p>
-            <span>
-              {lang === "en"
-                ? "Moved from workshop to Research"
-                : "已由项目探索推进为正式论文"}
-            </span>
+            <h2 className="eyebrow" id={`${stage}-heading`}>{title}</h2>
           </div>
           <div className="graduated-list">
-            {graduatedProjects.map((project) => (
+            {projects.filter((project) => project.stage === stage).map((project) => (
               <article
                 className="graduated-card"
                 id={project.id}
                 key={project.id}
               >
                 <div className="graduated-card__art">
-                  <ResearchArt kind="cad" label={project.subtitle[lang]} />
+                  <ResearchArt kind={project.kind} />
                 </div>
                 <div className="graduated-card__body">
                   <div className="publication-meta">
                     <span>
-                      {project.number} /{" "}
-                      {lang === "en" ? "GRADUATED" : "已推进至论文"}
+                      {project.number} / {project.experience?.period ?? project.subtitle[lang]}
                     </span>
                     <span className="status-label is-graduated">
                       {project.status[lang]}
                     </span>
                   </div>
-                  <h3>{project.subtitle[lang]}</h3>
-                  <p>{project.description[lang]}</p>
+                  <h3>{project.title[lang]}</h3>
+                  {stage !== "engineering" && <p>{project.description[lang]}</p>}
+                  <p>{project.details[lang]}</p>
                   <ul
                     className="tags"
                     aria-label={lang === "en" ? "Project topics" : "项目主题"}
@@ -495,7 +470,7 @@ export function ProjectsPage() {
             ))}
           </div>
         </section>
-      ) : null}
+      ))}
 
       {conjectures.length > 0 ? (
         <section
@@ -570,14 +545,20 @@ function EducationTimeline() {
           <p className="muted">{profile.education.note[lang]}</p>
         </div>
       </div>
-      <div className="timeline-row">
-        <span>{profile.internship.period[lang]}</span>
-        <div>
-          <h3>{profile.internship.title[lang]}</h3>
-          <p>{profile.internship.group[lang]}</p>
-          <p className="muted">{profile.internship.note[lang]}</p>
+      {projects.map((project) => project.experience && (
+        <div className="timeline-row" key={project.id}>
+          <span>
+            {project.experience.period}
+            <small>{project.status[lang]}</small>
+          </span>
+          <div>
+            <h3>
+              <Link href={`/projects#${project.id}`}>{project.experience.role[lang]} <Arrow /></Link>
+            </h3>
+            <p>{project.stage === "archived" ? project.description[lang] : project.details[lang]}</p>
+          </div>
         </div>
-      </div>
+      ))}
     </>
   );
 }
@@ -591,8 +572,8 @@ export function AboutPage() {
         title={lang === "en" ? "Hello, I’m Shiteng." : "你好，我是路仕腾。"}
       >
         {lang === "en"
-          ? "A student, a researcher, and a work in progress."
-          : "一名学生，一名研究探索者，也一直在学习。"}
+          ? "I work on LLM post-training and build AI tools for healthcare and software development."
+          : "我专注于大模型后训练，也为医保审核人员和软件开发者构建 AI 工具。"}
       </PageIntro>
       <div className="about-grid">
         <figure className="about-photo">
@@ -618,18 +599,18 @@ export function AboutPage() {
           </p>
           <h2>
             {lang === "en"
-              ? "Following questions across disciplines."
-              : "跟随问题，走向学科之间。"}
+              ? "How does a model fit into a workflow?"
+              : "模型如何融入日常工作？"}
           </h2>
           <p>{profile.bio[lang]}</p>
           <p>
             {lang === "en"
-              ? "I like research that turns an interesting question into a careful experiment—and leaves room to change our minds when the evidence asks us to."
-              : "我喜欢从一个有意思的问题出发，把它变成可以认真验证的实验，也愿意随着证据修正自己的理解。"}
+              ? "At Huaxi Shuyi, I built a workbench for reviewing specialty drug coverage. My current work with Zhipu looks at what models need to learn to support clinical decisions and patient conversations."
+              : "在华西数医，我为审核人员开发了医保特药审核工作台。在与智谱合作的项目中，我关注模型需要学会什么，才能更好地支持临床决策与患者交互。"}
           </p>
           <div className="interest-block">
             <h3>
-              {lang === "en" ? "Questions I’m following" : "正在关注的方向"}
+              {lang === "en" ? "Areas of interest" : "正在关注的方向"}
             </h3>
             <ul className="tags">
               {profile.interests.map((interest) => (
@@ -638,8 +619,9 @@ export function AboutPage() {
             </ul>
             <p>
               {lang === "en"
-                ? "I’m also increasingly curious about neuroscience and connectomics, and hope to explore how biological structure, learning, and memory inform intelligent systems."
-                : "我也对神经科学与连接组学愈发好奇，希望进一步探索生物神经结构、学习与记忆如何启发我们对智能系统的理解。"}
+                ? "I also develop Paseo plugins for coordinating agents and switching providers, and contribute to CC Switch."
+                : "我也为 Paseo 开发多智能体协作与模型服务商切换插件，也参与了开源项目 CC Switch。"}
+              {" "}<Link className="small-link" href="/projects#paseo">Paseo <Arrow /></Link>
             </p>
           </div>
           <div className="about-contact">
@@ -669,7 +651,7 @@ export function AboutPage() {
       >
         <div className="section-heading">
           <div>
-            <p className="eyebrow">THE PATH SO FAR</p>
+            <p className="eyebrow">{lang === "en" ? "THE PATH SO FAR" : "求学与实践"}</p>
             <h2 id="about-education-title">
               {lang === "en" ? "Education & experience" : "教育与经历"}
             </h2>
@@ -687,14 +669,14 @@ export function AboutPage() {
 
 export function CvPage() {
   const { lang } = useSite();
-  const cvProjects = projects.filter((project) => project.stage !== "graduated");
+  const cvProjects = projects.filter((project) => project.stage === "engineering" && !project.experience);
   return (
     <div className="page-width cv-page">
       <div className="cv-toolbar">
         <p>
           {lang === "en"
-            ? "A concise record of my education, publications, active research, and awards."
-            : "教育背景、论文发表、在研项目与所获奖励的简要记录。"}
+            ? "Education, AI engineering experience, research papers and open-source work."
+            : "教育背景、AI 工程与科研经历、论文及开源贡献。"}
         </p>
         <button
           type="button"
@@ -732,7 +714,7 @@ export function CvPage() {
 
         <section aria-labelledby="cv-interests">
           <h2 id="cv-interests">
-            {lang === "en" ? "Research interests" : "研究兴趣"}
+            {lang === "en" ? "Engineering & research focus" : "工程与研究方向"}
           </h2>
           <p>{profile.interests.map((interest) => interest[lang]).join(" · ")}</p>
         </section>
@@ -796,14 +778,14 @@ export function CvPage() {
         <section aria-labelledby="cv-projects">
           <h2 id="cv-projects">
             {lang === "en"
-              ? "Active projects & exploratory notes"
-              : "在研项目与探索笔记"}
+              ? "Open-source contributions"
+              : "开源贡献"}
           </h2>
           {cvProjects.map((project) => (
             <div className="timeline-row" key={project.id}>
               <span>{project.status[lang]}</span>
               <div>
-                <h3>{project.subtitle[lang]}</h3>
+                <h3><Link href={`/projects#${project.id}`}>{project.title[lang]} <Arrow /></Link></h3>
                 <p>{project.details[lang]}</p>
               </div>
             </div>

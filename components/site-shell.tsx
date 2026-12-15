@@ -91,13 +91,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </a>
       <header className="site-header">
         <div className="header-inner">
-          <Link href="/" className="wordmark" aria-label="Shiteng Lu — Home">
+          <Link href="/" className="wordmark" aria-label={lang === "en" ? "Shiteng Lu — Home" : "路仕腾 · 首页"}>
             <span className="brand-symbol" aria-hidden="true">
               ✳
             </span>
             <span>
               SHITENG LU
-              <span className="brand-note">RESEARCH &amp; FIELDNOTES</span>
+              <span className="brand-note">{lang === "en" ? "AI SYSTEMS & TOOLS" : "AI 系统与工具"}</span>
             </span>
           </Link>
           <nav
@@ -178,8 +178,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </Link>
           <p>
             {lang === "en"
-              ? "A living record of research, open-source tools, and questions in progress."
-              : "持续记录研究论文、开源工具，以及正在探索的问题。"}
+              ? "LLM post-training, medical AI agents and open-source developer tools."
+              : "大模型后训练、医疗 AI 智能体与开源开发者工具。"}
           </p>
         </div>
         <div className="footer-links">
