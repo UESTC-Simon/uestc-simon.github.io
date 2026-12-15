@@ -83,8 +83,8 @@ export const profile = {
     "我专注于大模型后训练、医疗 AI 智能体和开发者工具。",
   ),
   heroNote: bi(
-    "I work with Zhipu on synthetic data and reinforcement learning for models that support clinical decisions and patient conversations. I also build Paseo plugins for multi-agent workflows.",
-    "我正与智谱合作，研究数据合成与强化学习如何影响模型在临床决策和医患对话中的表现。我也为 Paseo 开发多智能体协作插件。",
+    "I work with West China Digital Medical on synthetic data and reinforcement learning for models that support clinical decisions and patient conversations. I also build Paseo plugins for multi-agent workflows.",
+    "我正与华西数医合作，研究数据合成与强化学习如何影响模型在临床决策和医患对话中的表现。我也为 Paseo 开发多智能体协作插件。",
   ),
   bio: bi(
     "I study mathematics and physics at the University of Electronic Science and Technology of China (UESTC). My work in AI engineering spans training data, model evaluation and the tools people use alongside AI agents.",
